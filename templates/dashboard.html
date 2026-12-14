@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GuardianX | Safety Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .gx-features {
+            margin-top: 30px;
+        }
+
+        .gx-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 25px;
+        }
+
+        .gx-feature-card {
+            min-height: 340px;
+            position: relative;
+            overflow: hidden;
+            display: block;
+            text-decoration: none;
+            color: white;
+            border-radius: 23px;
+            border: 2px solid var(--gx-color);
+            background-color: #100d25;
+            background-image:
+                linear-gradient(90deg,
+                    rgba(8,5,25,.98) 0%,
+                    rgba(8,5,25,.88) 43%,
+                    rgba(8,5,25,.18) 100%),
+                var(--gx-image);
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 0 20px var(--gx-glow);
+            transition: .3s ease;
+        }
+
+        .gx-feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 0 32px var(--gx-glow);
+        }
+
+        .gx-feature-card.purple {
+            --gx-color: #c13cff;
+            --gx-glow: #a020ff88;
+            --gx-image: url("{{ url_for('static', filename='images/passenger-counting.jpg') }}");
+        }
+
+        .gx-feature-card.blue {
+            --gx-color: #00c8ff;
+            --gx-glow: #00aaff88;
+            --gx-image: url("{{ url_for('static', filename='images/boarding-alighting.jpg') }}");
+        }
+
+        .gx-feature-card.orange {
+            --gx-color: #ff9200;
+            --gx-glow: #ff760088;
+            --gx-image: url("{{ url_for('static', filename='images/driver-drowsiness.jpg') }}");
+        }
+
+        .gx-feature-card.pink {
+            --gx-color: #ff28a8;
+            --gx-glow: #ff149388;
+            --gx-image: url("{{ url_for('static', filename='images/women-safety.jpg') }}");
+        }
+
+        .gx-feature-content {
+            position: relative;
+            z-index: 1;
+            padding: 25px;
+            max-width: 430px;
+        }
+
+        .gx-feature-top {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .gx-feature-number {
+            width: 65px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--gx-color);
+            border-radius: 17px;
+            background: #090817;
+            color: white;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .gx-feature-label {
+            padding: 12px 17px;
+            border-radius: 30px;
+            background: color-mix(in srgb, var(--gx-color) 35%, transparent);
+            border: 1px solid var(--gx-color);
+            font-size: 12px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .gx-feature-content h3 {
+            color: white;
+            font-size: 27px;
+            margin: 23px 0 13px;
+        }
+
+        .gx-feature-content p {
+            color: #f0edff;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 23px;
+        }
+
+        .gx-feature-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border: 2px solid var(--gx-color);
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .gx-feature-card:hover .gx-feature-button {
+            background: var(--gx-color);
+            color: #080817;
+        }
+
+        @media(max-width: 850px) {
+            .gx-feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .gx-feature-card {
+                min-height: 320px;
+            }
+
+            .gx-feature-content {
+                padding: 18px;
+            }
+
+            .gx-feature-content h3 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>🛡 GuardianX</h2>
+            <p>PUBLIC TRANSPORT SAFETY</p>
+        </div>
+
+        <div class="sidebar-image">
+            <img src="{{ url_for('static', filename='images/bus.jpg') }}"
+                 alt="Public Transport Bus">
+
+            <div class="image-caption">
+                <h3>Smart Bus Safety</h3>
+                <span>AI Powered Monitoring</span>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active" href="/">⌂ Dashboard</a>
+            <a href="#monitoring">▣ Live Monitoring</a>
+            <a href="#analytics">▥ Results &amp; Analytics</a>
+            <a href="#features">✦ Safety Features</a>
+            <a href="#alerts">♧ Safety Alerts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>● AI POWERED SYSTEM</p>
+            <span>GuardianX v1.0</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <h1>Safety Monitoring Dashboard</h1>
+                <p>Intelligent Public Transport Safety &amp; Analysis</p>
+            </div>
+
+            <span class="system-status">● SYSTEM READY</span>
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+            <div>
+                <h2>Welcome to GuardianX 👋</h2>
+                <p>AI-Based Public Transport Monitoring System</p>
+            </div>
+
+            <span class="date-info">LIVE MONITORING</span>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card passenger-card">
+                <div class="stat-icon">👥</div>
+                <p>Total Passengers</p>
+                <h2 id="passengerCount">--</h2>
+                <span>Detected Passengers</span>
+            </div>
+
+            <div class="stat-card occupancy-card">
+                <div class="stat-icon">🚌</div>
+                <p>Bus Occupancy</p>
+                <h2 id="occupancy">--%</h2>
+                <span>Capacity: 60 Passengers</span>
+            </div>
+
+            <div class="stat-card boarding-card">
+                <div class="stat-icon">↗</div>
+                <p>Boarding</p>
+                <h2 id="boardingCount">--</h2>
+                <span>Entry Count</span>
+            </div>
+
+            <div class="stat-card alighting-card">
+                <div class="stat-icon">↙</div>
+                <p>Alighting</p>
+                <h2 id="alightingCount">--</h2>
+                <span>Exit Count</span>
+            </div>
+
+        </section>
+
+        <!-- BUS IMAGE BANNER -->
+        <section class="monitoring-banner" id="monitoring">
+
+            <div class="banner-image">
+                <img src="{{ url_for('static', filename='images/bus.jpg') }}"
+                     alt="GuardianX Bus Monitoring">
+            </div>
+
+            <div class="banner-content">
+                <span class="banner-tag">GUARDIANX SMART SYSTEM</span>
+
+                <h2>Smart Public Transport Safety</h2>
+
+                <p>
+                    Intelligent monitoring for safer journeys.
+                    Select a safety feature below to start
+                    individual AI video analysis.
+                </p>
+
+                <div class="banner-points">
+                    <span>✦ Passenger Monitoring</span>
+                    <span>✦ Safety Detection</span>
+                    <span>✦ AI-Based Analysis</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FOUR AI FEATURES -->
+        <section class="features-section gx-features" id="features">
+
+            <div class="section-heading">
+                <div>
+                    <h2>✦ AI Safety Features</h2>
+                    <p>Select a feature to open its individual monitoring page.</p>
+                </div>
+
+                <span class="overview-label">4 FEATURES</span>
+            </div>
+
+            <div class="gx-feature-grid">
+
+                <!-- FEATURE 1 -->
+                <a href="/feature/passenger-counting"
+                   class="gx-feature-card purple">
+
+                    <div class="gx-feature-content">
+
+                        <div class="gx-feature-top">
+                            <span class="gx-feature-number">01</span>
+                            <span class="gx-feature-label">PASSENGER MONITORING</span>
+                        </div>
+
+                        <h3>Passenger Counting</h3>
+
+                        <p>
+                            Detect and count passengers inside the bus
+                            and monitor occupancy levels.
+                        </p>
+
+                        <span class="gx-feature-button">Open Feature →</span>
+
+                    </div>
+                </a>
+
+                <!-- FEATURE 2 -->
+                <a href="/feature/boarding-alighting"
+                   class="gx-feature-card blue">
+
+                    <div class="gx-feature-content">
+
+                        <div class="gx-feature-top">
+                            <span class="gx-feature-number">02</span>
+                            <span class="gx-feature-label">ENTRY &amp; EXIT MONITORING</span>
+                        </div>
+
+                        <h3>Boarding &amp; Alighting</h3>
+
+                        <p>
+                            Monitor passengers entering and exiting
+                            the public transport bus.
+                        </p>
+
+                        <span class="gx-feature-button">Open Feature →</span>
+
+                    </div>
+                </a>
+
+                <!-- FEATURE 3: DRIVER DROWSINESS -->
+                <a href="/feature/driver-drowsiness"
+                   class="gx-feature-card orange">
+
+                    <div class="gx-feature-content">
+
+                        <div class="gx-feature-top">
+                            <span class="gx-feature-number">03</span>
+                            <span class="gx-feature-label">DRIVER SAFETY</span>
+                        </div>
+
+                        <h3>Driver Drowsiness Detection</h3>
+
+                        <p>
+                            Monitor driver eye closure and detect
+                            signs of drowsiness to generate safety warnings.
+                        </p>
+
+                        <span class="gx-feature-button">Open Feature →</span>
+
+                    </div>
+                </a>
+
+                <!-- FEATURE 4 -->
+                <a href="/feature/women-safety"
+                   class="gx-feature-card pink">
+
+                    <div class="gx-feature-content">
+
+                        <div class="gx-feature-top">
+                            <span class="gx-feature-number">04</span>
+                            <span class="gx-feature-label">PASSENGER PROTECTION</span>
+                        </div>
+
+                        <h3>Women's Safety</h3>
+
+                        <p>
+                            Monitor women's safety and display
+                            emergency alert information.
+                        </p>
+
+                        <span class="gx-feature-button">Open Feature →</span>
+
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="analytics-section" id="analytics">
+
+            <div class="section-heading">
+                <div>
+                    <h2>📊 Analytics Overview</h2>
+                    <p>Public transport monitoring summary</p>
+                </div>
+
+                <span class="overview-label">SYSTEM OVERVIEW</span>
+            </div>
+
+            <div class="analytics-grid">
+
+                <div class="chart-card">
+                    <div class="analytics-icon">👥</div>
+                    <h3>Passenger Occupancy Analysis</h3>
+                    <p>Monitor passenger count and bus capacity.</p>
+                    <canvas id="occupancyChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="analytics-icon">🚌</div>
+                    <h3>Boarding vs Alighting</h3>
+                    <p>Track passenger entry and exit information.</p>
+                    <canvas id="boardingChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SAFETY STATUS -->
+        <section class="status-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>🛡 Safety Status</h2>
+                    <p>Current monitoring information</p>
+                </div>
+            </div>
+
+            <div class="status-grid">
+
+                <div class="status-card">
+                    <h3>✓ Passenger Occupancy</h3>
+                    <p id="occupancyStatus">Waiting for video analysis</p>
+                    <span>Safe Limit - 60 Passengers</span>
+                </div>
+
+                <div class="status-card">
+                    <h3>⚠ Driver Drowsiness</h3>
+                    <p id="drowsinessStatus">Waiting for driver monitoring</p>
+                    <span>Eye Closure Monitoring</span>
+                </div>
+
+                <div class="status-card">
+                    <h3>♀ Women's Safety</h3>
+                    <p>Emergency Alert Monitoring</p>
+                    <span>No Active Alert</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EMERGENCY ALERT -->
+        <section class="status-section" id="alerts">
+
+            <div class="status-grid">
+
+                <div class="status-card emergency-feature">
+                    <h3>🚨 Emergency Alert</h3>
+                    <p>Click for Help</p>
+
+                    <button id="emergencyBtn">
+                        Emergency Alert
+                    </button>
+
+                    <p id="alertMessage">No active alert</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            GuardianX | AI-Based Public Transport Safety System
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
+

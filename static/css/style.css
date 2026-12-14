@@ -1,0 +1,724 @@
+
+/* ==========================================
+   GUARDIANX - COLORFUL SAFETY DASHBOARD
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080d20;
+    --panel: #151d3b;
+    --text: #f5f7ff;
+    --muted: #aab5d5;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --orange: #fb923c;
+    --pink: #f472b6;
+    --purple: #a855f7;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: linear-gradient(180deg, #17153b, #101a36);
+    padding: 25px 18px;
+    border-right: 1px solid #343c69;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.brand h2 {
+    font-size: 27px;
+    color: white;
+}
+
+.brand p {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+.sidebar-image {
+    position: relative;
+    height: 145px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid var(--purple);
+}
+
+.sidebar-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(transparent, #080d20);
+}
+
+.image-caption h3 {
+    font-size: 15px;
+}
+
+.image-caption span {
+    color: var(--cyan);
+    font-size: 11px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: white;
+    background: linear-gradient(90deg, #7739c9, #315bd9);
+    box-shadow: 0 4px 15px #713bd855;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #343c69;
+    padding-top: 18px;
+}
+
+.sidebar-bottom p {
+    color: var(--green);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.sidebar-bottom span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+    overflow-x: hidden;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.system-status,
+.overview-label {
+    color: var(--green);
+    background: #123b3a;
+    border: 1px solid #1b8f7a;
+    border-radius: 25px;
+    padding: 9px 15px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(110deg, #652bc4, #2854c9, #087f9f);
+    border-radius: 17px;
+    padding: 25px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 8px 25px #3927a844;
+}
+
+.welcome h2 {
+    font-size: 23px;
+}
+
+.welcome p {
+    margin-top: 8px;
+    color: #e0eaff;
+    font-size: 13px;
+}
+
+.date-info {
+    background: #ffffff24;
+    border: 1px solid #ffffff55;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--panel);
+    border: 1px solid #35436e;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.stat-card span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.passenger-card {
+    border-bottom: 4px solid var(--cyan);
+}
+
+.occupancy-card {
+    border-bottom: 4px solid var(--green);
+}
+
+.boarding-card {
+    border-bottom: 4px solid var(--orange);
+}
+
+.alighting-card {
+    border-bottom: 4px solid var(--pink);
+}
+
+.passenger-card h2 { color: var(--cyan); }
+.occupancy-card h2 { color: var(--green); }
+.boarding-card h2 { color: var(--orange); }
+.alighting-card h2 { color: var(--pink); }
+
+/* BUS MONITORING BANNER */
+
+.monitoring-banner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    min-height: 270px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    background: linear-gradient(120deg, #202b5b, #25205a, #123e5b);
+    border: 1px solid #6d55c7;
+    box-shadow: 0 0 22px #7c3aed33;
+}
+
+.banner-image {
+    min-height: 270px;
+    overflow: hidden;
+}
+
+.banner-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 270px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.monitoring-banner:hover .banner-image img {
+    transform: scale(1.04);
+}
+
+.banner-content {
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.banner-tag {
+    color: var(--cyan);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.banner-content h2 {
+    font-size: 27px;
+    margin: 14px 0;
+}
+
+.banner-content p {
+    color: #c3cce8;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.banner-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.banner-points span {
+    background: #ffffff18;
+    border: 1px solid #ffffff30;
+    padding: 8px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+/* ANALYTICS */
+
+.analytics-section {
+    margin-bottom: 35px;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: linear-gradient(145deg, #192448, #171b3d);
+    border: 1px solid #394b80;
+    padding: 22px;
+    min-height: 260px;
+    border-radius: 17px;
+    transition: 0.3s;
+}
+
+.chart-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+}
+
+.analytics-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.chart-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.chart-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.chart-card canvas {
+    max-height: 170px;
+}
+
+/* FOUR FEATURE CARDS */
+
+.features-section {
+    margin-bottom: 35px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.feature-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 19px;
+    color: white !important;
+    border: 1px solid #ffffff30;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.35s ease;
+
+    /* IMPORTANT: REMOVE UNDERLINES */
+    text-decoration: none !important;
+}
+
+.feature-card:link,
+.feature-card:visited,
+.feature-card:hover,
+.feature-card:active,
+.feature-card:focus {
+    color: white !important;
+    text-decoration: none !important;
+}
+
+/* Remove underline from all text inside feature cards */
+
+.feature-card *,
+.feature-card *:hover,
+.feature-card *:visited {
+    text-decoration: none !important;
+}
+
+/* FOUR DIFFERENT GRADIENT COLOURS */
+
+.passenger-feature {
+    background: linear-gradient(135deg, #102f50, #173d68, #25245f);
+    border-top: 4px solid var(--cyan);
+}
+
+.boarding-feature {
+    background: linear-gradient(135deg, #103f3d, #155b59, #183b65);
+    border-top: 4px solid var(--green);
+}
+
+.footboard-feature {
+    background: linear-gradient(135deg, #51301c, #713c38, #34235d);
+    border-top: 4px solid var(--orange);
+}
+
+.women-feature {
+    background: linear-gradient(135deg, #49204d, #682d68, #30245d);
+    border-top: 4px solid var(--pink);
+}
+
+/* HOVER EFFECTS */
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #00000066;
+}
+
+.passenger-feature:hover {
+    border-color: var(--cyan);
+    box-shadow: 0 10px 30px #22d3ee33;
+}
+
+.boarding-feature:hover {
+    border-color: var(--green);
+    box-shadow: 0 10px 30px #34d39933;
+}
+
+.footboard-feature:hover {
+    border-color: var(--orange);
+    box-shadow: 0 10px 30px #fb923c33;
+}
+
+.women-feature:hover {
+    border-color: var(--pink);
+    box-shadow: 0 10px 30px #f472b633;
+}
+
+/* FEATURE IMAGE AREA */
+
+.feature-image {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #263d70, #482c70);
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.feature-card:hover .feature-image img {
+    transform: scale(1.07);
+}
+
+.feature-number {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: #080d20c9;
+    border: 1px solid #ffffff66;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* FEATURE TEXT */
+
+.feature-info {
+    padding: 24px;
+}
+
+.feature-tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+.boarding-feature .feature-tag {
+    color: var(--green);
+}
+
+.footboard-feature .feature-tag {
+    color: var(--orange);
+}
+
+.women-feature .feature-tag {
+    color: var(--pink);
+}
+
+.feature-info h3 {
+    font-size: 21px;
+    color: white;
+    margin: 10px 0;
+}
+
+.feature-info p {
+    color: #d0d9f5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.feature-action {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 11px 18px;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #7651e8, #3278df);
+    color: white !important;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none !important;
+    transition: 0.3s;
+}
+
+.feature-card:hover .feature-action {
+    background: linear-gradient(90deg, #a855f7, #2563eb);
+}
+
+/* SAFETY STATUS */
+
+.status-section {
+    margin-bottom: 30px;
+}
+
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.status-card {
+    background: var(--panel);
+    border: 1px solid #35436e;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.status-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.status-card p {
+    color: var(--green);
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.status-card span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.emergency-feature {
+    border-color: #a52e61;
+}
+
+.emergency-feature button {
+    background: linear-gradient(90deg, #e13b65, #a91d52);
+    border: none;
+    padding: 10px 15px;
+    color: white;
+    border-radius: 8px;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+.emergency-feature button:hover {
+    opacity: 0.85;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+    border-top: 1px solid #293454;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .monitoring-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-image {
+        height: 220px;
+    }
+
+    .banner-image img {
+        min-height: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .sidebar-image {
+        height: 180px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .topbar,
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stats-grid,
+    .analytics-grid,
+    .feature-grid,
+    .status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-image {
+        height: 210px;
+    }
+
+    .banner-content {
+        padding: 22px;
+    }
+
+    .banner-content h2 {
+        font-size: 22px;
+    }
+}
+
+
+

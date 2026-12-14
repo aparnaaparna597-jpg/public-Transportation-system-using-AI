@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GuardianX - {{ feature_name }}</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: #fff0e9;
+    background: linear-gradient(125deg, #590025, #a90036, #e81736, #ff4e2b, #ff8b16, #ffc72d);
+    background-attachment: fixed;
+}
+
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 270px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #210713, #16050c, #260a12);
+    border-right: 1px solid #793047;
+    padding: 25px 15px;
+    box-shadow: 5px 0 25px #35000b66;
+}
+
+.brand {
+    padding: 10px 12px 28px;
+    border-bottom: 1px solid #633044;
+    margin-bottom: 22px;
+}
+
+.brand h1 {
+    font-size: 29px;
+    color: #ff7890;
+    letter-spacing: 1.5px;
+}
+
+.brand p {
+    font-size: 13px;
+    color: #e2b7c0;
+    margin-top: 7px;
+    line-height: 1.6;
+}
+
+.nav a {
+    display: block;
+    padding: 16px 17px;
+    color: #e5cbd0;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    border: 1px solid transparent;
+}
+
+.nav a:hover, .nav a.active {
+    background: linear-gradient(110deg, #6c142d, #42101f);
+    color: white;
+    border-color: #bd4965;
+}
+
+.sidebar-footer {
+    margin-top: 75px;
+    padding: 15px;
+    color: #c18d9a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.page-heading {
+    flex: 1;
+    padding: 19px 23px;
+    border-radius: 14px;
+    background: linear-gradient(115deg, #4b0b20, #671326, #54200f);
+    border: 1px solid #b34b51;
+}
+
+.page-heading h2 {
+    font-size: 27px;
+    color: #ff9a9f;
+}
+
+.page-heading p {
+    color: #f0c5bd;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.online {
+    background: #102b19;
+    color: #9be5a9;
+    border: 1px solid #478653;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+    gap: 20px;
+}
+
+.panel {
+    background: linear-gradient(145deg, rgba(57,12,25,.96), rgba(39,12,17,.97), rgba(48,20,13,.96));
+    border: 1px solid #874039;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px #450b1855;
+}
+
+.panel h3 {
+    color: #ffb0a0;
+    font-size: 19px;
+    margin-bottom: 17px;
+}
+
+.video-panel img, .video-panel video {
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    background: #17070d;
+    border: 1px solid #a14b45;
+    border-radius: 10px;
+}
+
+.video-placeholder {
+    height: 420px;
+    background: linear-gradient(135deg, #35101c, #402014);
+    border: 1px dashed #b46b4c;
+    color: #f5d9d0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.result-card {
+    background: linear-gradient(145deg, #4a1023, #280b17);
+    border: 1px solid #a23b59;
+    border-radius: 11px;
+    padding: 20px 10px;
+    text-align: center;
+    transition: .3s;
+}
+
+.result-card:hover {
+    transform: translateY(-3px);
+    border-color: #e16a83;
+}
+
+.result-card:nth-child(2), .result-card:nth-child(5) {
+    background: linear-gradient(145deg, #12351e, #091d11);
+    border-color: #398653;
+}
+
+.result-card:nth-child(3) {
+    background: linear-gradient(145deg, #48200c, #251006);
+    border-color: #a85e29;
+}
+
+.result-card:nth-child(4) {
+    background: linear-gradient(145deg, #35132f, #1e0b20);
+    border-color: #89518a;
+}
+
+.result-card h4 {
+    font-size: 12px;
+    color: #f0d9dc;
+    margin-bottom: 13px;
+}
+
+.result-card p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff8ba5;
+    overflow-wrap: anywhere;
+}
+
+.result-card:nth-child(2) p,
+.result-card:nth-child(5) p { color: #83d69b; }
+
+.result-card:nth-child(3) p { color: #ffb16f; }
+.result-card:nth-child(4) p { color: #d5a0d7; }
+
+.info-card {
+    padding: 20px;
+    border-radius: 11px;
+    background: linear-gradient(120deg, #4a1024, #2b0b18);
+    border: 1px solid #9d3d59;
+    margin-bottom: 15px;
+}
+
+.info-card:nth-child(2) {
+    background: linear-gradient(120deg, #12351e, #091d11);
+    border-color: #398653;
+}
+
+.info-card h3 {
+    color: #f0d7dc;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.info-card .number {
+    font-size: 35px;
+    font-weight: bold;
+    color: #ff8ba5;
+}
+
+.info-card:nth-child(2) .number { color: #83d69b; }
+
+.status {
+    background: linear-gradient(110deg, #102c19, #0a1d11);
+    color: #91dfa4;
+    border: 1px solid #398653;
+    padding: 17px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.details {
+    background: linear-gradient(120deg, #35101e, #261019);
+    border: 1px solid #71404a;
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-top: 12px;
+}
+
+.details h3 {
+    color: #ffb0a0;
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.details p {
+    padding: 12px 0;
+    border-bottom: 1px solid #71404a;
+    color: #f0d4d6;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.details p:last-child { border-bottom: none; }
+
+.action-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    background: linear-gradient(100deg, #801b38, #4b1025);
+    border: 1px solid #bd4965;
+    color: #ffe0e6;
+    border-radius: 9px;
+    margin-top: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.action-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.action-btn.secondary {
+    background: linear-gradient(100deg, #153d24, #0b2415);
+    border: 1px solid #438653;
+    color: #b9edc6;
+    text-decoration: none;
+}
+
+.notice {
+    background: linear-gradient(110deg, #30121b, #192416);
+    border: 1px solid #76523e;
+    padding: 15px;
+    border-radius: 10px;
+    color: #ead9d4;
+    font-size: 14px;
+    margin-top: 18px;
+}
+
+.scan-message {
+    margin-top: 14px;
+    color: #ffd49d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.alert-active {
+    background: linear-gradient(110deg, #760000, #390000) !important;
+    border-color: #ff3333 !important;
+    color: #ffffff !important;
+    animation: alertBlink 1s infinite;
+}
+
+.alert-history {
+    min-height: 100px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #210b14;
+    border: 1px solid #71404a;
+    border-radius: 10px;
+}
+
+.history-empty {
+    color: #d6b9bf;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px 5px;
+}
+
+.history-item {
+    padding: 12px;
+    border-left: 4px solid #e6a04c;
+    background: #35101e;
+    border-radius: 7px;
+    margin-bottom: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@keyframes alertBlink {
+    50% { opacity: .55; }
+}
+
+@media(max-width: 1200px) {
+    .result-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media(max-width: 1050px) {
+    .content-grid { grid-template-columns: 1fr; }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; }
+    .main { padding: 13px; }
+    .video-panel img, .video-panel video, .video-placeholder {
+        height: 260px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="brand">
+        <h1>GuardianX</h1>
+        <p>AI Based Public Transport<br>Safety System</p>
+    </div>
+
+    <nav class="nav">
+        <a href="/">⌂ Dashboard</a>
+        <a href="#" class="active">▣ Scan &amp; Detect</a>
+        <a href="#results">▤ Results</a>
+        <a href="#analysis">▥ Analysis</a>
+        <a href="#alerts">♧ Alert History</a>
+        <a href="#quickActions">⚙ Quick Actions</a>
+    </nav>
+
+    <div class="sidebar-footer">
+        Safe Journeys<br>
+        Smarter Cities
+    </div>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div class="page-heading">
+            <h2>{{ feature_name }}</h2>
+            <p>AI Public Transport Safety Monitoring System</p>
+        </div>
+        <div class="online">● System Online</div>
+    </div>
+
+    <div class="content-grid">
+
+        <div class="left-column">
+
+            <section class="panel video-panel">
+
+                {% if feature_name == "Women's Safety" %}
+
+                    <h3>Women Safety - AI Pose Monitoring</h3>
+
+                    <img id="womenAIStream"
+                         alt="Women Safety AI Pose Detection"
+                         style="display:none;">
+
+                    <div class="video-placeholder" id="womenPlaceholder">
+                        <div>
+                            <h2>Women Safety Monitoring</h2>
+                            <p>Click Start AI Monitoring to analyse the bus video.</p>
+                        </div>
+                    </div>
+
+                    <audio id="womenAlertSound"
+                           src="{{ url_for('static', filename='sounds/alert.wav') }}"
+                           preload="auto"></audio>
+
+                    <p class="scan-message">
+                        YOLO Pose analyses visible body keypoints and preliminary proximity signals.
+                        Any alert requires human review.
+                    </p>
+
+                {% else %}
+
+                    <h3>▣ Live / Uploaded Bus Video</h3>
+
+                    {% if feature_name == 'Passenger Counting' %}
+
+                        <img src="{{ url_for('video_feed') }}"
+                             alt="YOLO Passenger Detection">
+
+                    {% elif feature_name == 'Boarding & Alighting' %}
+
+                        <img src="{{ url_for('boarding_video_feed') }}"
+                             alt="Boarding and Alighting Bus Video">
+
+                    {% elif feature_name == 'Driver Drowsiness Detection' %}
+
+                        <img id="drowsinessVideo"
+                             alt="AI Driver Drowsiness Detection"
+                             style="display:none;">
+
+                        <div class="video-placeholder" id="drowsinessPlaceholder">
+                            <div>
+                                <h2>Driver Drowsiness Monitoring</h2>
+                                <p>Click Start Monitoring to begin AI eye detection.</p>
+                            </div>
+                        </div>
+
+                        <audio id="drowsinessBeep"
+                               src="{{ url_for('static', filename='sounds/alert.wav') }}"
+                               loop preload="auto"></audio>
+
+                        <p class="scan-message">
+                            AI monitors eye closure using MediaPipe FaceMesh and Eye Aspect Ratio.
+                        </p>
+
+                    {% else %}
+
+                        <div class="video-placeholder">
+                            <div>
+                                <h2>{{ feature_name }}</h2>
+                                <p>Feature-specific monitoring video will appear here.</p>
+                            </div>
+                        </div>
+
+                    {% endif %}
+                {% endif %}
+            </section>
+
+            {% if feature_name == "Women's Safety" %}
+
+            <section class="panel" id="results">
+                <h3>Women Safety Monitoring Results</h3>
+
+                <div class="result-grid">
+
+                    <div class="result-card">
+                        <h4>Video Status</h4>
+                        <p id="womenVideoStatus">Ready</p>
+                    </div>
+
+                    <div class="result-card">
+                        <h4>Detection Module</h4>
+                        <p id="womenDetectionType">YOLO Pose</p>
+                    </div>
+
+                    <div class="result-card">
+                        <h4>Incident Status</h4>
+                        <p id="womenIncidentStatus">Waiting</p>
+                    </div>
+
+                    <div class="result-card">
+                        <h4>Alert Status</h4>
+                        <p id="womenAlertStatus">Inactive</p>
+                    </div>
+
+                    <div class="result-card">
+                        <h4>Total Alerts</h4>
+                        <p id="womenAlertCount">0</p>
+                    </div>
+
+                </div>
+
+                <div class="notice" id="resultNotice">
+                    AI monitoring is ready. Press Start AI Monitoring.
+                </div>
+            </section>
+
+            <section class="panel" id="alerts">
+                <h3>Women Safety Alert History</h3>
+
+                <div class="alert-history" id="womenAlertHistory">
+                    <p class="history-empty" id="emptyAlertHistory">
+                        No possible close-contact signals recorded yet.
+                    </p>
+                </div>
+            </section>
+
+            {% else %}
+
+            <section class="panel" id="results">
+                <h3>Detection Results</h3>
+
+                <div class="result-grid">
+
+                    {% if feature_name == 'Boarding & Alighting' %}
+
+                    <div class="result-card">
+                        <h4>People Detected</h4>
+                        <p id="peopleDetected">0</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Passengers Boarded</h4>
+                        <p id="boardedCount">0</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Passengers Alighted</h4>
+                        <p id="alightedCount">0</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Total Movement</h4>
+                        <p id="totalMovement">0</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Tracking Status</h4>
+                        <p id="trackingIds">Waiting</p>
+                    </div>
+
+                    {% elif feature_name == 'Driver Drowsiness Detection' %}
+
+                    <div class="result-card">
+                        <h4>Eye Status</h4>
+                        <p id="eyeStatus">Pending</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Drowsiness Level</h4>
+                        <p id="drowsinessLevel">--</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Closed Eye Duration</h4>
+                        <p id="closedEyeDuration">--</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Alert Status</h4>
+                        <p id="driverAlertStatus">Waiting</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Driver Monitoring</h4>
+                        <p id="driverMonitoringResult">Pending</p>
+                    </div>
+
+                    {% else %}
+
+                    <div class="result-card">
+                        <h4>Detection Result</h4>
+                        <p id="detectionResult">--</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Total Capacity</h4>
+                        <p id="capacityResult">60</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Analysis</h4>
+                        <p id="analysisResult">Pending</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Status</h4>
+                        <p id="statusResult">Pending</p>
+                    </div>
+                    <div class="result-card">
+                        <h4>Occupancy</h4>
+                        <p id="occupancyResult">--</p>
+                    </div>
+
+                    {% endif %}
+                </div>
+
+                <div class="notice" id="resultNotice">
+                    {% if feature_name == 'Boarding & Alighting' %}
+                        AI tracking is running. Waiting for passenger movement.
+                    {% elif feature_name == 'Driver Drowsiness Detection' %}
+                        Driver video is ready. Click Start Monitoring to activate AI detection.
+                    {% else %}
+                        Click Scan Again to start AI passenger detection.
+                    {% endif %}
+                </div>
+            </section>
+
+            {% endif %}
+
+        </div>
+
+        <div class="right-column">
+
+            <section class="panel">
+
+                <div class="info-card">
+                    <h3>
+                        {% if feature_name == 'Boarding & Alighting' %}
+                            Total Passenger Movement
+                        {% elif feature_name == 'Driver Drowsiness Detection' %}
+                            Driver Monitoring
+                        {% elif feature_name == "Women's Safety" %}
+                            Women Safety Monitoring
+                        {% else %}
+                            Total Detection
+                        {% endif %}
+                    </h3>
+                    <div class="number" id="totalDetection">--</div>
+                </div>
+
+                <div class="info-card">
+                    <h3>Monitoring Status</h3>
+                    <div class="number" id="monitoringStatus"
+                         style="font-size:22px">
+                        Ready
+                    </div>
+                </div>
+
+                <div class="status" id="safetyStatus">
+                    ● Waiting for AI Scan
+                </div>
+
+                <div class="details" id="analysis">
+                    <h3>Monitoring Details</h3>
+                    <p>Monitoring ID : MON-001</p>
+
+                    {% if feature_name == 'Boarding & Alighting' %}
+
+                        <p>Video Source : boarding_alighting.mp4</p>
+                        <p>Analysis Type : Passenger Movement Monitoring</p>
+                        <p>Detection : All Visible Passengers</p>
+                        <p>AI Model : YOLO11n + ByteTrack</p>
+                        <p>Monitoring Status : Active</p>
+
+                    {% elif feature_name == 'Driver Drowsiness Detection' %}
+
+                        <p>Video Source : driver_drowsiness.mp4</p>
+                        <p>Analysis Type : Driver Eye Closure Monitoring</p>
+                        <p>Detection Focus : Eye Open / Closed</p>
+                        <p>AI Method : MediaPipe FaceMesh + EAR</p>
+                        <p>Alert Threshold : 2 Seconds</p>
+
+                    {% elif feature_name == "Women's Safety" %}
+
+                        <p>Video Source : women_safety.mp4</p>
+                        <p>Analysis Type : Body Pose and Proximity Analysis</p>
+                        <p>Detection Focus : Visible Body Keypoints</p>
+                        <p>AI Model : YOLO11n-Pose</p>
+                        <p>Alert Type : Possible Close-Contact Signal</p>
+                        <p>Review : Human verification required</p>
+
+                    {% else %}
+
+                        <p>Video Source : Uploaded Bus Video</p>
+                        <p>Analysis Type : AI Video Analysis</p>
+                        <p>Bus Capacity : 60 Passengers</p>
+                        <p>AI Model : YOLO11n</p>
+                        <p>Monitoring Status : Active</p>
+
+                    {% endif %}
+                </div>
+
+            </section>
+
+            <section class="panel" id="quickActions">
+                <h3>Quick Actions</h3>
+
+                {% if feature_name == 'Passenger Counting' %}
+
+                    <button class="action-btn" id="scanButton"
+                            onclick="scanPassengers()">
+                        Scan Again
+                    </button>
+
+                    <p class="scan-message" id="scanMessage">
+                        Press the button to scan the bus video.
+                    </p>
+
+                {% elif feature_name == 'Boarding & Alighting' %}
+
+                    <p class="scan-message" id="liveMessage">
+                        Live AI passenger tracking is connected.
+                    </p>
+
+                {% elif feature_name == 'Driver Drowsiness Detection' %}
+
+                    <button class="action-btn" id="startDrowsinessButton"
+                            onclick="startDrowsinessMonitoring()">
+                        Start Monitoring
+                    </button>
+
+                    <p class="scan-message" id="drowsinessMessage">
+                        Click Start Monitoring to activate driver eye detection and alerts.
+                    </p>
+
+                {% elif feature_name == "Women's Safety" %}
+
+                    <button class="action-btn" id="startWomenButton"
+                            onclick="startWomenMonitoring()">
+                        Start AI Monitoring
+                    </button>
+
+                    <p class="scan-message" id="womenSafetyMessage">
+                        Start AI monitoring to analyse body pose and proximity signals.
+                    </p>
+
+                    <div class="status" id="womenSafetyAlert">
+                        ● AI Monitoring Not Started
+                    </div>
+
+                {% else %}
+
+                    <button class="action-btn" disabled>
+                        Feature under development
+                    </button>
+
+                {% endif %}
+
+                <a href="/" class="action-btn secondary">
+                    ← Back to Dashboard
+                </a>
+            </section>
+
+        </div>
+    </div>
+</main>
+</div>
+
+<script>
+
+// ---------------------------------------
+// PASSENGER COUNTING
+// ---------------------------------------
+
+async function scanPassengers() {
+
+    const button = document.getElementById("scanButton");
+    if (!button) return;
+
+    const message = document.getElementById("scanMessage");
+    const notice = document.getElementById("resultNotice");
+
+    button.disabled = true;
+    button.textContent = "Scanning Video...";
+    message.textContent = "YOLO AI is scanning the bus video. Please wait...";
+    notice.textContent = "AI passenger detection is in progress.";
+
+    document.getElementById("monitoringStatus").textContent = "Scanning";
+
+    try {
+
+        const response = await fetch("/scan-passengers", {
+            method: "POST"
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Scan failed.");
+        }
+
+        document.getElementById("detectionResult").textContent = data.passenger_count;
+        document.getElementById("capacityResult").textContent = data.capacity;
+        document.getElementById("analysisResult").textContent = data.analysis;
+        document.getElementById("statusResult").textContent = data.status;
+        document.getElementById("occupancyResult").textContent = data.occupancy + "%";
+        document.getElementById("totalDetection").textContent = data.passenger_count;
+        document.getElementById("monitoringStatus").textContent = "Completed";
+
+        const safetyStatus = document.getElementById("safetyStatus");
+
+        if (data.status === "Warning") {
+            safetyStatus.textContent = "Overcrowding Warning";
+            safetyStatus.style.background = "linear-gradient(110deg, #581b12, #321006)";
+            safetyStatus.style.color = "#ffb16f";
+            safetyStatus.style.borderColor = "#c36b35";
+        } else {
+            safetyStatus.textContent = "Passenger Count Within Capacity";
+        }
+
+        message.textContent = "Scan completed successfully. " +
+            data.scanned_frames + " video frames were analysed.";
+
+        notice.textContent = "Detected " + data.passenger_count +
+            " persons. Occupancy: " + data.occupancy + "%.";
+
+    } catch (error) {
+
+        message.textContent = "Scan Error: " + error.message;
+        notice.textContent = "Unable to complete AI scan.";
+        document.getElementById("monitoringStatus").textContent = "Error";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Scan Again";
+    }
+}
+
+
+// ---------------------------------------
+// BOARDING & ALIGHTING LIVE UPDATE
+// ---------------------------------------
+
+async function updateBoardingStats() {
+
+    try {
+
+        const response = await fetch("/boarding-stats");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error("Unable to fetch tracking data");
+        }
+
+        document.getElementById("peopleDetected").textContent = data.passenger_count;
+        document.getElementById("boardedCount").textContent = data.entry;
+        document.getElementById("alightedCount").textContent = data.exit;
+        document.getElementById("totalMovement").textContent = data.total_movement;
+        document.getElementById("totalDetection").textContent = data.total_movement;
+        document.getElementById("monitoringStatus").textContent = "Active";
+        document.getElementById("trackingIds").textContent = "Tracking";
+        document.getElementById("safetyStatus").textContent = "AI Passenger Tracking Active";
+
+        document.getElementById("resultNotice").textContent =
+            "Live passenger count: " + data.passenger_count +
+            " | Entry: " + data.entry +
+            " | Exit: " + data.exit;
+
+    } catch (error) {
+
+        const status = document.getElementById("monitoringStatus");
+        if (status) status.textContent = "Connecting";
+    }
+}
+
+
+// ---------------------------------------
+// DRIVER DROWSINESS MONITORING
+// ---------------------------------------
+
+let drowsinessInterval = null;
+let previousAlertState = false;
+let voiceAlreadySpoken = false;
+let drowsinessStarted = false;
+
+async function startDrowsinessMonitoring() {
+
+    if (drowsinessStarted) return;
+
+    const button = document.getElementById("startDrowsinessButton");
+    if (!button) return;
+
+    const video = document.getElementById("drowsinessVideo");
+    const placeholder = document.getElementById("drowsinessPlaceholder");
+    const beep = document.getElementById("drowsinessBeep");
+
+    drowsinessStarted = true;
+    button.disabled = true;
+    button.textContent = "Starting AI Monitoring...";
+
+    document.getElementById("drowsinessMessage").textContent =
+        "Starting driver eye detection...";
+
+    try {
+        await beep.play();
+        beep.pause();
+        beep.currentTime = 0;
+    } catch (error) {
+        console.log("Audio will start when an alert is detected.");
+    }
+
+    video.src = "{{ url_for('drowsiness_video_feed') }}";
+    video.style.display = "block";
+    placeholder.style.display = "none";
+
+    button.textContent = "AI Monitoring Active";
+
+    document.getElementById("monitoringStatus").textContent = "Active";
+    document.getElementById("safetyStatus").textContent = "● Driver Monitoring Active";
+    document.getElementById("resultNotice").textContent =
+        "MediaPipe is analysing the driver's eye movement.";
+
+    document.getElementById("drowsinessMessage").textContent =
+        "AI eye monitoring started. Keep the browser tab open.";
+
+    drowsinessInterval = setInterval(updateDrowsinessStats, 500);
+}
+
+async function updateDrowsinessStats() {
+
+    try {
+
+        const response = await fetch("/drowsiness-stats");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error("Unable to fetch drowsiness data");
+        }
+
+        document.getElementById("eyeStatus").textContent = data.eye_status || "Unknown";
+
+        const closedTime = Number(data.closed_duration || 0);
+
+        document.getElementById("closedEyeDuration").textContent =
+            closedTime.toFixed(1) + " sec";
+
+        document.getElementById("driverMonitoringResult").textContent =
+            data.monitoring || "Active";
+
+        const isAlert = data.alert === true;
+
+        if (isAlert) {
+
+            document.getElementById("drowsinessLevel").textContent = "High";
+            document.getElementById("driverAlertStatus").textContent = "DROWSINESS ALERT!";
+            document.getElementById("safetyStatus").textContent = "DROWSINESS ALERT!";
+            document.getElementById("safetyStatus").classList.add("alert-active");
+
+            document.getElementById("resultNotice").textContent =
+                "Driver eye closure detected for 2 seconds. Alert activated!";
+
+            document.getElementById("drowsinessMessage").textContent =
+                "Warning: Driver drowsiness detected. Please alert the driver.";
+
+            if (!previousAlertState) {
+
+                const beep = document.getElementById("drowsinessBeep");
+                beep.currentTime = 0;
+                beep.play().catch(error => console.log(error));
+
+                if (!voiceAlreadySpoken && "speechSynthesis" in window) {
+
+                    window.speechSynthesis.cancel();
+
+                    const message = new SpeechSynthesisUtterance(
+                        "Attention passengers! Driver drowsiness detected. Please alert the driver immediately."
+                    );
+
+                    message.lang = "en-IN";
+                    message.rate = 0.9;
+                    message.pitch = 1;
+
+                    window.speechSynthesis.speak(message);
+                    voiceAlreadySpoken = true;
+                }
+            }
+
+        } else {
+
+            document.getElementById("drowsinessLevel").textContent = "Normal";
+            document.getElementById("driverAlertStatus").textContent = "No Alert";
+            document.getElementById("safetyStatus").textContent = "● Driver Status Normal";
+            document.getElementById("safetyStatus").classList.remove("alert-active");
+
+            document.getElementById("resultNotice").textContent =
+                "Driver eye monitoring is active. No drowsiness alert.";
+
+            document.getElementById("drowsinessMessage").textContent =
+                "Driver monitoring active. Waiting for eye movement.";
+
+            if (previousAlertState) {
+
+                const beep = document.getElementById("drowsinessBeep");
+                beep.pause();
+                beep.currentTime = 0;
+
+                voiceAlreadySpoken = false;
+            }
+        }
+
+        previousAlertState = isAlert;
+
+        document.getElementById("totalDetection").textContent =
+            isAlert ? "ALERT" : "NORMAL";
+
+        document.getElementById("monitoringStatus").textContent = "Active";
+
+    } catch (error) {
+
+        console.log("Drowsiness stats error:", error);
+        document.getElementById("monitoringStatus").textContent = "Connecting";
+    }
+}
+
+
+// ---------------------------------------
+// WOMEN SAFETY AI MONITORING
+// ---------------------------------------
+
+let womenMonitoringStarted = false;
+let womenStatsInterval = null;
+let previousWomenAlertCount = 0;
+let womenVoiceBusy = false;
+
+async function startWomenMonitoring() {
+
+    if (womenMonitoringStarted) return;
+
+    const button = document.getElementById("startWomenButton");
+    const stream = document.getElementById("womenAIStream");
+    const placeholder = document.getElementById("womenPlaceholder");
+
+    if (!button || !stream) return;
+
+    button.disabled = true;
+    button.textContent = "Starting AI Monitoring...";
+
+    document.getElementById("womenSafetyMessage").textContent =
+        "Initializing Women Safety AI monitoring...";
+
+    document.getElementById("womenVideoStatus").textContent = "Starting";
+    document.getElementById("monitoringStatus").textContent = "Starting";
+
+    // IMPORTANT:
+    // Do not play or initialize alarm audio here.
+    // Alarm is played only when a NEW AI alert is detected.
+
+    try {
+
+        const startResponse = await fetch("/start-women-safety", {
+            method: "POST"
+        });
+
+        const startData = await startResponse.json();
+
+        if (!startResponse.ok || !startData.success) {
+            throw new Error(startData.message || "Unable to start monitoring.");
+        }
+
+        // Reset alert counter after backend reset.
+        previousWomenAlertCount = 0;
+
+        stream.onload = function() {
+            stream.style.display = "block";
+            placeholder.style.display = "none";
+        };
+
+        stream.onerror = function() {
+            document.getElementById("womenVideoStatus").textContent = "Feed Error";
+            document.getElementById("monitoringStatus").textContent = "Error";
+
+            document.getElementById("womenSafetyMessage").textContent =
+                "AI video feed could not load. Check the Flask terminal.";
+
+            button.disabled = false;
+            button.textContent = "Retry AI Monitoring";
+            womenMonitoringStarted = false;
+
+            if (womenStatsInterval) {
+                clearInterval(womenStatsInterval);
+                womenStatsInterval = null;
+            }
+        };
+
+        // Start the video stream.
+        stream.src = "{{ url_for('women_safety_video_feed') }}";
+
+        womenMonitoringStarted = true;
+
+        button.textContent = "AI Monitoring Active";
+
+        document.getElementById("womenSafetyMessage").textContent =
+            "YOLO Pose monitoring started. Analysing video frames.";
+
+        document.getElementById("safetyStatus").textContent =
+            "● Women Safety AI Monitoring Active";
+
+        document.getElementById("resultNotice").textContent =
+            "Pose detection is running. Waiting for possible proximity signals.";
+
+        // Fetch stats immediately and then every second.
+        await updateWomenSafetyStats();
+
+        womenStatsInterval = setInterval(updateWomenSafetyStats, 1000);
+
+    } catch (error) {
+
+        console.log("Women Safety start error:", error);
+
+        document.getElementById("womenSafetyMessage").textContent =
+            "Unable to start monitoring: " + error.message;
+
+        document.getElementById("womenVideoStatus").textContent = "Start Error";
+        document.getElementById("monitoringStatus").textContent = "Error";
+
+        button.disabled = false;
+        button.textContent = "Retry AI Monitoring";
+    }
+}
+
+
+async function updateWomenSafetyStats() {
+
+    try {
+
+        const response = await fetch("/women-safety-stats");
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error("Unable to get Women Safety status");
+        }
+
+        document.getElementById("womenVideoStatus").textContent =
+            data.video_status || "Ready";
+
+        document.getElementById("womenDetectionType").textContent =
+            "YOLO Pose";
+
+        document.getElementById("womenIncidentStatus").textContent =
+            data.incident_status || "Monitoring";
+
+        document.getElementById("womenAlertStatus").textContent =
+            data.alert_status || "Inactive";
+
+        document.getElementById("womenAlertCount").textContent =
+            data.alert_count ?? 0;
+
+        document.getElementById("totalDetection").textContent =
+            data.alert_count ?? 0;
+
+        document.getElementById("monitoringStatus").textContent =
+            data.monitoring || "Active";
+
+        const alertBox = document.getElementById("womenSafetyAlert");
+        const safetyStatus = document.getElementById("safetyStatus");
+        const notice = document.getElementById("resultNotice");
+
+        const currentCount = Number(data.alert_count || 0);
+
+        // Detect only a newly recorded alert.
+        if (currentCount > previousWomenAlertCount) {
+
+            addWomenAlertHistory(data.last_alert);
+            playWomenAlert();
+        }
+
+        // Always update the previous count.
+        previousWomenAlertCount = currentCount;
+
+        if (data.alert_status === "Review Required") {
+
+            alertBox.textContent =
+                "⚠ Possible Unsafe Physical Contact - Review Required";
+
+            alertBox.classList.add("alert-active");
+            safetyStatus.textContent = "⚠ REVIEW REQUIRED";
+            safetyStatus.classList.add("alert-active");
+
+            notice.textContent =
+                data.review_message ||
+                "Possible close-contact signal detected. Human review required.";
+
+        } else {
+
+            alertBox.textContent = "● AI Monitoring Active";
+            alertBox.classList.remove("alert-active");
+
+            safetyStatus.textContent =
+                "● Women Safety AI Monitoring Active";
+
+            safetyStatus.classList.remove("alert-active");
+
+            notice.textContent =
+                data.review_message ||
+                "Monitoring body pose and proximity signals.";
+
+            stopWomenAlert();
+        }
+
+    } catch (error) {
+
+        console.log("Women Safety stats error:", error);
+
+        document.getElementById("womenSafetyMessage").textContent =
+            "Unable to connect to Women Safety stats. Check Flask terminal.";
+    }
+}
+
+
+function addWomenAlertHistory(alertTime) {
+
+    const history = document.getElementById("womenAlertHistory");
+    const empty = document.getElementById("emptyAlertHistory");
+
+    if (empty) empty.remove();
+
+    const item = document.createElement("div");
+    item.className = "history-item";
+
+    const timeText = alertTime || new Date().toLocaleTimeString();
+
+    item.textContent =
+        "⚠ Possible unsafe close-contact signal detected at " +
+        timeText +
+        ". Human review required.";
+
+    history.prepend(item);
+}
+
+
+function playWomenAlert() {
+
+    const sound = document.getElementById("womenAlertSound");
+
+    // This function is called only when alert_count increases.
+    if (sound) {
+
+        sound.currentTime = 0;
+
+        sound.play().catch(error => {
+            console.log("Alert sound playback blocked:", error);
+        });
+    }
+
+    if ("speechSynthesis" in window && !womenVoiceBusy) {
+
+        womenVoiceBusy = true;
+
+        window.speechSynthesis.cancel();
+
+        const message = new SpeechSynthesisUtterance(
+            "Attention passengers. A possible unsafe physical contact signal has been detected. Please review the situation."
+        );
+
+        message.lang = "en-IN";
+        message.rate = 0.9;
+        message.pitch = 1;
+
+        message.onend = function() {
+            womenVoiceBusy = false;
+        };
+
+        message.onerror = function() {
+            womenVoiceBusy = false;
+        };
+
+        window.speechSynthesis.speak(message);
+    }
+}
+
+
+function stopWomenAlert() {
+
+    const sound = document.getElementById("womenAlertSound");
+
+    if (sound) {
+        sound.pause();
+        sound.currentTime = 0;
+    }
+}
+
+
+// ---------------------------------------
+// START BOARDING UPDATES ONLY ON BOARDING PAGE
+// ---------------------------------------
+
+{% if feature_name == 'Boarding & Alighting' %}
+updateBoardingStats();
+setInterval(updateBoardingStats, 1000);
+{% endif %}
+
+</script>
+</body>
+</html>
+
+
+
